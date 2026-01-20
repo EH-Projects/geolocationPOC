@@ -1,0 +1,16 @@
+﻿@model GelocationPOC.ViewModels.LocationDataVM
+@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+    <h4>Please click the button to find location</h4>
+    <div>
+        <button if="getLocation" onclick="requestLocation()">Get My Location</button>
+    </div>
+    <div id="locationResult">
+        @Html.Partial("_Location")
+    </div>
+    <script src="/Scripts/geoloc.js"></script>
+
+</main>

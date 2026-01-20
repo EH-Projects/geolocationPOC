@@ -1,0 +1,37 @@
+﻿@model GelocationPOC.ViewModels.LocationDataVM
+@{
+    ViewBag.Title = "Location";
+}
+
+<h2>Location</h2>
+@{ if (Model != null && !string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="alert alert-danger">
+            @Model.Error
+        </div>
+//the fallback section is just for visual representation only, there is no functionality
+        <div class="col-md-10">
+            <label for="City" class="control-label">City</label>
+            <input type="text" id="City" name="City" class="form-control" />
+        </div>
+        <div class="col-md-10">
+            <label for="State" class="control-label">State</label>
+            <input type="text" id="State" name="State" class="form-control" />
+        </div>
+        <div class="col-md-10">
+            <label for="ZipCode" class="control-label">Zip Code</label>
+            <input type="text" id="ZipCode" name="ZipCode" class="form-control" />
+        </div>
+    }
+    else if (Model != null && Model.Latitude.HasValue)
+    {
+        <h5>Location Found</h5>
+        <p><strong>Latitude:</strong> @Model.Latitude</p>
+        <p><strong>Longitude:</strong> @Model.Longitude</p>
+    }
+    else
+    {
+        <p>No location Data Yet</p>
+    }
+}
+
